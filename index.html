@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاضلة القبول الجامعي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-dark: #05423A;
+            --green-light: #27ba45;
+            --green-mint: #e4f5ef;
+            --green-bg: #f3f6f4;
+            --text-dark: #0A0A0A;
+            --text-gray: #6c757d;
+            --border-gray: #E6E6E6;
+            --bg-light: #FAFAFA;
+            --white: #FFFFFF;
+            --shadow: 0 4px 12px rgba(0,0,0,0.06);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            direction: rtl;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--green-dark);
+            color: white;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            text-align: center;
+            flex: 1;
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-icons i:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 80px;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Login Page */
+        .login-page {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .nav-icons {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .nav-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .nav-icon i {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--white);
+            color: var(--green-dark);
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-icon.active i {
+            background-color: var(--green-dark);
+            color: white;
+        }
+
+        .nav-icon span {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .login-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .login-card-header {
+            background-color: var(--green-dark);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .login-card-body {
+            padding: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--green-dark);
+            box-shadow: 0 0 0 3px rgba(5,66,58,0.1);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .input-group i:hover {
+            color: var(--green-dark);
+        }
+
+        .toggle-input {
+            display: flex;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            background-color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .toggle-btn.active {
+            background-color: var(--green-dark);
+            color: white;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--green-dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: #04342f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5,66,58,0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .login-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .login-link {
+            font-size: 14px;
+            color: var(--green-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+            color: #04342f;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--green-dark);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255,255,255,0.9);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border-gray);
+            border-top-color: var(--green-dark);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title h1 {
+                font-size: 18px;
+            }
+            
+            .header-title p {
+                font-size: 12px;
+            }
+            
+            .main-container {
+                padding: 15px;
+            }
+
+            .nav-icon i {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .nav-icon span {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .login-page {
+                max-width: 320px;
+            }
+
+            .nav-icon i {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .nav-icon span {
+                font-size: 11px;
+            }
+            
+            .login-links {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-icons">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="header-title">
+                <h1>الجمهورية العربية السورية</h1>
+                <p> وزارة التعليم العالي</p>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-bell"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Login Page -->
+        <div class="login-page">
+            <div class="nav-icons">
+                <div class="nav-icon">
+                    <i class="fas fa-calculator"></i>
+                    <span>آلية القبول</span>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-book"></i>
+                    <span>المصطلحات</span>
+                </div>
+                <div class="nav-icon active">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>تسجيل الدخول</span>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-question-circle"></i>
+                    <span>دليل الطالب</span>
+                </div>
+            </div>
+
+            <div class="login-card">
+                <div class="login-card-header">تسجيل الدخول</div>
+                <div class="login-card-body">
+                    <div class="toggle-input">
+                        <button class="toggle-btn active" id="emailBtn">
+                            <i class="fas fa-envelope"></i>
+                            بالبريد
+                        </button>
+                        <button class="toggle-btn" id="phoneBtn">
+                            <i class="fas fa-phone"></i>
+                            بالهاتف
+                        </button>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" placeholder="البريد الإلكتروني" id="emailInput">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" placeholder="كلمة المرور" id="passwordInput">
+                        <i class="fas fa-eye" id="togglePassword"></i>
+                    </div>
+
+                    <button class="btn-primary" id="loginBtn">تسجيل الدخول</button>
+                    
+                    <div class="login-links">
+                        <a href="#" class="login-link" id="forgotPassword">نسيت كلمة المرور؟</a>
+                        <a href="#" class="login-link" id="createAccount">انشاء حساب جديد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 وزارة التعليم العالي والبحث العلمي – جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const emailBtn = document.getElementById('emailBtn');
+        const phoneBtn = document.getElementById('phoneBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('passwordInput');
+        const emailInput = document.getElementById('emailInput');
+        const loading = document.getElementById('loading');
+        const forgotPassword = document.getElementById('forgotPassword');
+        const createAccount = document.getElementById('createAccount');
+
+        // Toggle Input Type (Email/Phone)
+        emailBtn.addEventListener('click', () => {
+            emailBtn.classList.add('active');
+            phoneBtn.classList.remove('active');
+            emailInput.placeholder = 'البريد الإلكتروني';
+            emailInput.type = 'email';
+        });
+
+        phoneBtn.addEventListener('click', () => {
+            phoneBtn.classList.add('active');
+            emailBtn.classList.remove('active');
+            emailInput.placeholder = 'رقم الهاتف';
+            emailInput.type = 'tel';
+        });
+
+        // Toggle Password Visibility
+        togglePassword.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                this.classList.remove('fa-eye');
+                this.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                this.classList.remove('fa-eye-slash');
+                this.classList.add('fa-eye');
+            }
+        });
+
+        // Login Button Click - Redirect to specified URL
+        loginBtn.addEventListener('click', () => {
+            // Get input values
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            // Simple validation
+            if (!email || !password) {
+                // Show error message
+                if (!email) {
+                    emailInput.style.borderColor = '#dc3545';
+                    setTimeout(() => {
+                        emailInput.style.borderColor = '';
+                    }, 3000);
+                }
+                if (!password) {
+                    passwordInput.style.borderColor = '#dc3545';
+                    setTimeout(() => {
+                        passwordInput.style.borderColor = '';
+                    }, 3000);
+                }
+                return;
+            }
+
+            // Show loading
+            loading.classList.add('active');
+
+            // Simulate login process and redirect
+            setTimeout(() => {
+                loading.classList.remove('active');
+                // Redirect to the specified URL
+                window.location.href = 'https://maramali43u-ship-it.github.io/mofa-education/';
+            }, 2000);
+        });
+
+        // Forgot Password Link
+        forgotPassword.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('سيتم توجيهك إلى صفحة استعادة كلمة المرور');
+        });
+
+        // Create Account Link
+        createAccount.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('سيتم توجيهك إلى صفحة إنشاء حساب جديد');
+        });
+
+        // Enter key support for login
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+
+        emailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                passwordInput.focus();
+            }
+        });
+
+        // Navigation icons click handlers
+        document.querySelectorAll('.nav-icon').forEach(icon => {
+            icon.addEventListener('click', function() {
+                // Remove active class from all icons
+                document.querySelectorAll('.nav-icon').forEach(i => i.classList.remove('active'));
+                // Add active class to clicked icon
+                this.classList.add('active');
+            });
+        });
+
+        // Header icons click handlers
+        document.querySelector('.fa-bars').addEventListener('click', () => {
+            alert('سيتم فتح القائمة الجانبية');
+        });
+
+        document.querySelector('.fa-bell').addEventListener('click', () => {
+            alert('لا توجد إشعارات جديدة');
+        });
+    </script>
+</body>
+</html>
