@@ -29,7 +29,7 @@
         }
 
         body {
-            font-family: 'Tajawal', sans-serif;
+            font-family: 'Arial', 'Body CS', sans-serif;
             background-color: var(--bg-light);
             color: var(--text-dark);
             direction: rtl;
@@ -42,7 +42,7 @@
         .header {
             background-color: var(--green-dark);
             color: white;
-            padding: 15px 20px;
+            padding: 20px;
             position: fixed;
             top: 0;
             left: 0;
@@ -53,52 +53,44 @@
 
         .header-content {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
         }
 
         .header-title {
             text-align: center;
-            flex: 1;
         }
 
         .header-title h1 {
-            font-size: 20px;
-            font-weight: 600;
+            font-size: 28px;
+            font-weight: 700;
             margin-bottom: 5px;
         }
 
         .header-title p {
-            font-size: 14px;
+            font-size: 16px;
             opacity: 0.9;
-        }
-
-        .header-icons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .header-icons i {
-            font-size: 20px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .header-icons i:hover {
-            opacity: 0.8;
-            transform: scale(1.1);
         }
 
         /* Main Container */
         .main-container {
-            margin-top: 80px;
+            margin-top: 100px;
             padding: 20px;
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: calc(100vh - 140px);
+            min-height: calc(100vh - 160px);
+        }
+
+        /* Page Title */
+        .page-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--green-dark);
+            text-align: center;
+            margin-bottom: 40px;
         }
 
         /* Login Page */
@@ -132,7 +124,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
+            border-radius: 10px; /* Changed from 50% to make it a square */
             background-color: var(--white);
             color: var(--green-dark);
             font-size: 20px;
@@ -160,14 +152,22 @@
         .login-card-header {
             background-color: var(--green-dark);
             color: white;
-            padding: 15px;
+            padding: 20px 15px;
             text-align: center;
             font-size: 18px;
             font-weight: 600;
+            line-height: 1.5;
         }
 
         .login-card-body {
             padding: 25px;
+        }
+
+        .login-method-text {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: var(--text-dark);
         }
 
         .input-group {
@@ -254,22 +254,11 @@
             transform: translateY(0);
         }
 
-        .login-links {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 15px;
-        }
-
-        .login-link {
+        .error-message {
+            color: #dc3545;
             font-size: 14px;
-            color: var(--green-dark);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .login-link:hover {
-            text-decoration: underline;
-            color: #04342f;
+            margin-top: 5px;
+            display: none;
         }
 
         /* Footer */
@@ -316,11 +305,16 @@
         /* Responsive */
         @media (max-width: 768px) {
             .header-title h1 {
-                font-size: 18px;
+                font-size: 24px;
             }
             
             .header-title p {
-                font-size: 12px;
+                font-size: 14px;
+            }
+
+            .page-title {
+                font-size: 28px;
+                margin-bottom: 30px;
             }
             
             .main-container {
@@ -343,6 +337,10 @@
                 max-width: 320px;
             }
 
+            .page-title {
+                font-size: 24px;
+            }
+
             .nav-icon i {
                 width: 40px;
                 height: 40px;
@@ -352,12 +350,6 @@
             .nav-icon span {
                 font-size: 11px;
             }
-            
-            .login-links {
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
-            }
         }
     </style>
 </head>
@@ -365,32 +357,21 @@
     <!-- Header -->
     <header class="header">
         <div class="header-content">
-            <div class="header-icons">
-                <i class="fas fa-bars"></i>
-            </div>
             <div class="header-title">
-                <h1>الجمهورية العربية السورية</h1>
-                <p> وزارة التعليم العالي</p>
-            </div>
-            <div class="header-icons">
-                <i class="fas fa-bell"></i>
+                <h1>الجمهورية العربية السوريّة</h1>
+                <p>وزارة التعليم العالي و البحث العلمي</p>
             </div>
         </div>
     </header>
 
     <!-- Main Container -->
     <main class="main-container">
+        <!-- Page Title -->
+        <h2 class="page-title">مفاضلات القبول الجامعي</h2>
+        
         <!-- Login Page -->
         <div class="login-page">
             <div class="nav-icons">
-                <div class="nav-icon">
-                    <i class="fas fa-calculator"></i>
-                    <span>آلية القبول</span>
-                </div>
-                <div class="nav-icon">
-                    <i class="fas fa-book"></i>
-                    <span>المصطلحات</span>
-                </div>
                 <div class="nav-icon active">
                     <i class="fas fa-sign-in-alt"></i>
                     <span>تسجيل الدخول</span>
@@ -399,11 +380,20 @@
                     <i class="fas fa-question-circle"></i>
                     <span>دليل الطالب</span>
                 </div>
+                <div class="nav-icon">
+                    <i class="fas fa-book"></i>
+                    <span>المصطلحات</span>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-calculator"></i>
+                    <span>آلية القبول</span>
+                </div>
             </div>
 
             <div class="login-card">
-                <div class="login-card-header">تسجيل الدخول</div>
+                <div class="login-card-header">تسجيل الدخول<br>سجل دخولك للبدء</div>
                 <div class="login-card-body">
+                    <div class="login-method-text">اختر طريقة تسجيل الدخول</div>
                     <div class="toggle-input">
                         <button class="toggle-btn active" id="emailBtn">
                             <i class="fas fa-envelope"></i>
@@ -424,13 +414,9 @@
                         <input type="password" placeholder="كلمة المرور" id="passwordInput">
                         <i class="fas fa-eye" id="togglePassword"></i>
                     </div>
+                    <div class="error-message" id="passwordError">كلمة المرور يجب أن تكون على الأقل 8 أحرف</div>
 
                     <button class="btn-primary" id="loginBtn">تسجيل الدخول</button>
-                    
-                    <div class="login-links">
-                        <a href="#" class="login-link" id="forgotPassword">نسيت كلمة المرور؟</a>
-                        <a href="#" class="login-link" id="createAccount">انشاء حساب جديد</a>
-                    </div>
                 </div>
             </div>
         </div>
@@ -455,8 +441,7 @@
         const passwordInput = document.getElementById('passwordInput');
         const emailInput = document.getElementById('emailInput');
         const loading = document.getElementById('loading');
-        const forgotPassword = document.getElementById('forgotPassword');
-        const createAccount = document.getElementById('createAccount');
+        const passwordError = document.getElementById('passwordError');
 
         // Toggle Input Type (Email/Phone)
         emailBtn.addEventListener('click', () => {
@@ -486,51 +471,47 @@
             }
         });
 
-        // Login Button Click - Redirect to specified URL
+        // Login Button Click
         loginBtn.addEventListener('click', () => {
             // Get input values
             const email = emailInput.value;
             const password = passwordInput.value;
 
+            // Reset error states
+            emailInput.style.borderColor = '';
+            passwordInput.style.borderColor = '';
+            passwordError.style.display = 'none';
+
             // Simple validation
-            if (!email || !password) {
-                // Show error message
-                if (!email) {
-                    emailInput.style.borderColor = '#dc3545';
-                    setTimeout(() => {
-                        emailInput.style.borderColor = '';
-                    }, 3000);
-                }
-                if (!password) {
-                    passwordInput.style.borderColor = '#dc3545';
-                    setTimeout(() => {
-                        passwordInput.style.borderColor = '';
-                    }, 3000);
-                }
+            let hasError = false;
+            
+            if (!email) {
+                emailInput.style.borderColor = '#dc3545';
+                hasError = true;
+            }
+            
+            if (!password) {
+                passwordInput.style.borderColor = '#dc3545';
+                hasError = true;
+            } else if (password.length < 8) {
+                passwordInput.style.borderColor = '#dc3545';
+                passwordError.style.display = 'block';
+                hasError = true;
+            }
+            
+            if (hasError) {
                 return;
             }
 
             // Show loading
             loading.classList.add('active');
 
-            // Simulate login process and redirect
+            // Simulate login process
             setTimeout(() => {
                 loading.classList.remove('active');
                 // Redirect to the specified URL
                 window.location.href = 'https://maramali43u-ship-it.github.io/mofa-education/';
             }, 2000);
-        });
-
-        // Forgot Password Link
-        forgotPassword.addEventListener('click', (e) => {
-            e.preventDefault();
-            alert('سيتم توجيهك إلى صفحة استعادة كلمة المرور');
-        });
-
-        // Create Account Link
-        createAccount.addEventListener('click', (e) => {
-            e.preventDefault();
-            alert('سيتم توجيهك إلى صفحة إنشاء حساب جديد');
         });
 
         // Enter key support for login
@@ -554,15 +535,6 @@
                 // Add active class to clicked icon
                 this.classList.add('active');
             });
-        });
-
-        // Header icons click handlers
-        document.querySelector('.fa-bars').addEventListener('click', () => {
-            alert('سيتم فتح القائمة الجانبية');
-        });
-
-        document.querySelector('.fa-bell').addEventListener('click', () => {
-            alert('لا توجد إشعارات جديدة');
         });
     </script>
 </body>
